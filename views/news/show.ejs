@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= news.title %> | NewsVerse</title>
+
+    <meta name="description" content="<%= news.description %>">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/article.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-newspaper"></i>
+                </span>
+                News<span>Verse</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/#latest">Latest News</a>
+                <a href="/#trending">Trending</a>
+                <a href="/#categories">Categories</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/" class="subscribe-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back Home
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- Article -->
+    <main class="article-page">
+        <div class="container article-container">
+
+            <a href="/" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to NewsVerse
+            </a>
+
+            <article>
+
+                <!-- Category -->
+                <span class="article-category">
+                    <%= news.category %>
+                </span>
+
+                <!-- Title -->
+                <h1 class="article-title">
+                    <%= news.title %>
+                </h1>
+
+                <!-- Description -->
+                <p class="article-description">
+                    <%= news.description %>
+                </p>
+
+
+                <!-- Author and Date -->
+                <div class="article-author">
+
+                    <div class="author-details">
+
+                        <div class="author-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div>
+                            <div class="author-name">
+                                <%= news.author %>
+                            </div>
+
+                            <div class="article-date">
+                                Published:
+                                <%= new Date(news.publishedAt).toLocaleDateString("en-IN", {
+                                    day: "numeric",
+                                    month: "long",
+                                    year: "numeric"
+                                }) %>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <span class="article-date">
+                        <i class="fa-regular fa-clock"></i>
+                        News Article
+                    </span>
+
+                </div>
+
+
+                <!-- Article Image -->
+                <% if (news.image) { %>
+
+                    <img
+                        src="<%= news.image %>"
+                        alt="<%= news.title %>"
+                        class="article-hero-image"
+                    >
+
+                <% } %>
+                <!-- Article Content -->
+                <div class="article-body">
+
+                    <% if (news.content) { %>
+
+                        <%= news.content %>
+
+                    <% } else { %>
+
+                        <%= news.description %>
+
+                    <% } %>
+
+                </div>
+
+
+                <!-- Original Source -->
+                <% if (news.sourceUrl) { %>
+
+                    <div class="original-source-box">
+
+                        <div class="original-source-info">
+
+                            <h3>
+                                <i class="fa-solid fa-newspaper"></i>
+                                Read Original News
+                            </h3>
+
+                            <p>
+                                Read the complete article on the original publisher's website.
+                            </p>
+
+                            <span>
+                                Source:
+                                <strong><%= news.sourceName || news.author %></strong>
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="<%= news.sourceUrl %>"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="original-source-btn"
+                        >
+                            Read Full Original News
+
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+
+                <!-- Article Footer -->
+                <div class="article-footer">
+
+                    <span class="article-footer-label">
+                        Category:
+                        <strong><%= news.category %></strong>
+                    </span>
+
+                    <a href="/" class="back-home-btn">
+                        More News
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; <%= new Date().getFullYear() %>
+                    NewsVerse. All rights reserved.
+                </p>
+
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/#latest">Latest News</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    
+
+
+
+</body>
+</html>

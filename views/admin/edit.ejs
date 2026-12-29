@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit News | NewsVerse</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <main class="container" style="max-width:800px;padding:45px 0;">
+
+        <h1>Edit News Article</h1>
+
+        <% if (error) { %>
+            <p style="color:#ef4444;margin:15px 0;">
+                <%= error %>
+            </p>
+        <% } %>
+
+        <form
+            action="/admin/news/<%= news._id %>?_method=PUT"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label>Headline</label>
+            <input
+                type="text"
+                name="title"
+                value="<%= news.title %>"
+                maxlength="200"
+                required
+                style="display:block;width:100%;padding:12px;margin:8px 0 18px;"
+            >
+
+            <label>Short Description</label>
+            <textarea
+                name="description"
+                maxlength="1000"
+                required
+                style="display:block;width:100%;padding:12px;margin:8px 0 18px;"
+                rows="3"
+            ><%= news.description %></textarea>
+
+            <label>Full Article</label>
+            <textarea
+                name="content"
+                maxlength="30000"
+                required
+                style="display:block;width:100%;padding:12px;margin:8px 0 18px;"
+                rows="10"
+            ><%= news.content %></textarea>
+
+            <label>Current Image</label>
+
+            <% if (news.image) { %>
+                <div style="margin:10px 0 20px;">
+                    <img
+                        src="<%= news.image %>"
+                        alt="Current news image"
+                        style="max-width:100%;width:300px;max-height:200px;object-fit:cover;border-radius:10px;"
+                    >
+                </div>
+            <% } else { %>
+                <p style="margin:10px 0 20px;">No image uploaded yet.</p>
+            <% } %>
+
+            <label>Upload New Image (Optional)</label>
+            <input
+                type="file"
+                name="image"
+                accept="image/jpeg,image/png,image/webp"
+                style="display:block;width:100%;padding:12px;margin:8px 0 18px;"
+            >
+
+            <small>Allowed formats: JPG, PNG, WEBP. Maximum size: 5 MB.</small>
+
+            <label>Category</label>
+            <select
+                name="category"
+                required
+                style="display:block;width:100%;padding:12px;margin:8px 0 18px;"
+            >
+                <% categories.forEach((category) => { %>
+                    <option
+                        value="<%= category %>"
+                        <%= news.category === category ? "selected" : "" %>
+                    >
+                        <%= category %>
+                    </option>
+                <% }) %>
+            </select>
+
+            <label>
+                <input
+                    type="checkbox"
+                    name="trending"
+                    <%= news.trending ? "checked" : "" %>
+                >
+                Mark as trending
+            </label>
+
+            <br><br>
+
+            <button
+                type="submit"
+                class="subscribe-btn"
+                style="border:0;cursor:pointer;"
+            >
+                Save Changes
+            </button>
+
+            <a href="/admin/dashboard" style="margin-left:15px;">
+                Cancel
+            </a>
+
+        </form>
+
+    </main>
+</body>
+</html>

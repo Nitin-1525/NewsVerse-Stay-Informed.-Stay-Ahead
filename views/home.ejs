@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NewsVerse — Stay Informed. Stay Ahead.</title>
+
+    <meta name="description"
+        content="Discover the latest breaking news, technology updates, business insights and trending stories on NewsVerse.">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-newspaper"></i>
+                </span>
+                News<span>Verse</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="/" class="active">Home</a>
+                <a href="#latest">Latest News</a>
+                <a href="#trending">Trending</a>
+                <a href="#categories">Categories</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <form action="/" method="GET" class="search-form">
+                    <input type="search" name="search" placeholder="Search news..." value="<%= searchQuery || '' %>"
+                        aria-label="Search news" maxlength="100">
+
+                    <button type="submit" aria-label="Submit search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+                <!-- Language Selector -->
+                
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <% if (currentUser) { %>
+
+                    <a href="/auth/profile" class="nav-profile-btn">
+                        <i class="fa-regular fa-user"></i>
+                    </a>
+
+                    <form action="/auth/logout" method="POST" class="logout-form">
+                        <button type="submit" class="nav-logout-btn" title="Logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </form>
+
+                    <% } else if (currentAdmin) { %>
+
+                        <form action="/admin/logout" method="POST" class="logout-form">
+                            <button type="submit" class="nav-logout-btn" title="Logout">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                            </button>
+                        </form>
+
+                        <% } else { %>
+
+                            <a href="/auth/login" class="subscribe-btn">
+                                Login
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                            </a>
+
+                            <% } %>
+
+                                <button class="menu-btn" id="menuToggle" aria-label="Toggle navigation">
+                                    <i class="fa-solid fa-bars"></i>
+                                </button>
+
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Breaking News -->
+        <section class="breaking-section">
+            <div class="container breaking-content">
+
+                <span class="breaking-label">
+                    <span class="live-dot"></span>
+                    BREAKING NEWS
+                </span>
+
+                <div class="breaking-text">
+                    Your daily destination for the stories shaping our world.
+                </div>
+
+                <span class="breaking-date" id="currentDate"></span>
+
+            </div>
+        </section>
+
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR WORLD, YOUR NEWS</span>
+
+                        <h1>Stories that <span>matter.</span></h1>
+
+                        <p>
+                            Stay curious. Stay informed. Discover a world
+                            of news that keeps you one step ahead.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="hero-grid">
+
+                    <!-- Featured Story -->
+                    <!-- Featured Story -->
+                    <% if (heroNews) { %>
+
+                        <article class="featured-card">
+
+                            <img src="<%= heroNews.image || 'https://placehold.co/1400x800?text=NewsVerse' %>"
+                                alt="<%= heroNews.title %>" class="featured-image">
+
+                            <div class="featured-overlay"></div>
+
+                            <div class="featured-content">
+
+                                <span class="category-tag">
+                                    TOP STORY
+                                </span>
+
+                                <h2>
+                                    <%= heroNews.title %>
+                                </h2>
+
+                                <p>
+                                    <%= heroNews.description %>
+                                </p>
+
+                                <div class="article-meta">
+
+                                    <span>
+                                        <i class="fa-regular fa-user"></i>
+                                        <%= heroNews.author || "NewsVerse Editorial" %>
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-regular fa-clock"></i>
+                                        <%= Math.max(1, Math.ceil((heroNews.content || heroNews.description || ""
+                                            ).split(/\s+/).length / 200)) %> min read
+                                    </span>
+
+                                </div>
+
+                                <a href="/news/<%= encodeURIComponent(heroNews.slug) %>" class="read-more">
+                                    Explore Stories
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                        <% } else { %>
+
+                            <article class="featured-card">
+                                <div class="featured-content">
+                                    <h2>Welcome to NewsVerse</h2>
+                                    <p>Latest news will appear here.</p>
+
+                                    <a href="#latest" class="read-more">
+                                        Explore Stories
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </article>
+
+                            <% } %>
+
+
+                                <!-- Side Stories -->
+                               <!-- Side Stories -->
+<div class="side-stories">
+
+    <% if (sideStories && sideStories.length > 0) { %>
+
+        <% sideStories.forEach((news) => { %>
+
+            <a
+                href="/news/<%= encodeURIComponent(news.slug) %>"
+                class="side-story"
+                style="text-decoration:none; color:inherit;"
+            >
+
+                <img
+                    src="<%= news.image || 'https://placehold.co/400x300?text=NewsVerse' %>"
+                    alt="<%= news.title %>"
+                    loading="lazy"
+                >
+
+                <div class="side-story-content">
+
+                    <span class="small-category">
+                        <%= news.category %>
+                    </span>
+
+                    <h3>
+                        <%= news.title %>
+                    </h3>
+
+                    <span class="story-time">
+                        <i class="fa-regular fa-clock"></i>
+
+                        <%= Math.max(1, Math.ceil((news.content || news.description || "").split(/\s+/).length / 200)) %> min read
+                    </span>
+
+                </div>
+
+            </a>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <p>No featured stories available.</p>
+
+    <% } %>
+
+</div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Categories -->
+        <section class="categories-section" id="categories">
+
+            <div class="container">
+
+                <div class="section-title-row">
+
+                    <div>
+                        <span class="eyebrow">EXPLORE TOPICS</span>
+                        <h2>Browse Categories</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="category-list">
+
+                    <% if (categories && categories.length> 0) { %>
+
+                        <% categories.forEach((category)=> { %>
+
+                            <a href="/?category=<%= encodeURIComponent(category.name) %>#latest" class="category-item">
+
+                                <span class="category-icon">
+                                    <i class="fa-solid fa-newspaper"></i>
+                                </span>
+
+                                <span>
+                                    <%= category.name %>
+                                </span>
+
+                            </a>
+
+                            <% }) %>
+
+                                <% } else { %>
+
+                                    <p>No categories available.</p>
+
+                                    <% } %>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Trending Stories -->
+        <section class="trending-section" id="trending">
+
+            <div class="container">
+
+                <div class="section-title-row">
+
+                    <div>
+                        <span class="eyebrow">WHAT'S POPULAR</span>
+
+                        <h2>Trending Stories <span>🔥</span></h2>
+
+                        <p>Stories everyone's talking about.</p>
+                    </div>
+
+                    <a href="#latest" class="view-all">
+                        View all
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="trending-grid">
+
+                    <% if (trendingNews && trendingNews.length> 0) { %>
+
+                        <% trendingNews.forEach((news)=> { %>
+
+                            <article class="news-card">
+
+                                <!-- Trending Image -->
+                                <div class="card-image">
+
+                                    <a href="/news/<%= encodeURIComponent(news.slug) %>">
+
+                                        <img src="<%= news.image || 'https://placehold.co/400x300?text=NewsVerse' %>"
+                                            alt="<%= news.title %>" loading="lazy">
+
+                                    </a>
+
+                                    <span class="image-category">
+                                        <%= news.category %>
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Trending Content -->
+                                <div class="card-content">
+
+                                    <div class="card-meta">
+
+                                        <span>
+                                            <%= news.author %>
+                                        </span>
+
+                                        <span>
+                                            <%= news.publishedAt ? new
+                                                Date(news.publishedAt).toLocaleDateString('en-IN') : '' %>
+                                        </span>
+
+                                    </div>
+
+
+                                    <!-- Clickable Trending Title -->
+                                    <h3>
+                                        <a href="/news/<%= encodeURIComponent(news.slug) %>" class="latest-title-link">
+
+                                            <%= news.title %>
+
+                                        </a>
+                                    </h3>
+
+
+                                    <p>
+                                        <%= news.description %>
+                                    </p>
+
+
+                                    <!-- Read Story Button -->
+                                    <a href="/news/<%= encodeURIComponent(news.slug) %>" class="card-link">
+
+                                        Read Story
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                            <% }) %>
+
+                                <% } else { %>
+
+                                    <p>No trending stories available right now.</p>
+
+                                    <% } %>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Latest News -->
+        <section class="latest-section" id="latest">
+
+            <div class="container">
+
+                <div class="section-title-row">
+
+                    <div class="latest-heading">
+
+                        <% if (selectedCategory || searchQuery) { %>
+                            <div class="filter-status">
+                                <p>
+                                    Showing results
+                                    <% if (selectedCategory) { %>
+                                        for <strong>
+                                            <%= selectedCategory %>
+                                        </strong>
+                                        <% } %>
+                                            <% if (searchQuery) { %>
+                                                matching <strong>"<%= searchQuery %>"</strong>
+                                                <% } %>
+                                </p>
+
+                                <a href="/#latest">Clear filters</a>
+                            </div>
+                            <% } %>
+
+                                <span class="eyebrow">FRESH OFF THE PRESS</span>
+                                <h2>Latest News</h2>
+                                <p>Catch up on the stories that matter.</p>
+
+                    </div>
+
+                    <button id="refreshNewsBtn" class="latest-refresh-btn">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh News
+                    </button>
+
+                </div>
+
+
+                <div class="latest-layout">
+
+                    <div class="latest-list" id="latestNewsList">
+
+                        <div id="latestNewsCards" data-user-logged-in="<%= currentUser ? 'true' : 'false' %>">
+
+
+                            <% if (latestNews && latestNews.length> 0) { %>
+
+                                <% latestNews.forEach((news)=> { %>
+
+                                    <article class="latest-card">
+
+                                        <!-- Latest News Image -->
+                                        <a href="/news/<%= encodeURIComponent(news.slug) %>">
+
+                                            <img src="<%= news.image || 'https://placehold.co/400x300?text=NewsVerse' %>"
+                                                alt="<%= news.title %>" loading="lazy">
+
+                                        </a>
+
+
+                                        <div class="latest-content">
+
+                                            <span class="small-category">
+                                                <%= news.category %>
+                                            </span>
+
+
+                                            <!-- Clickable News Title -->
+                                            <h3>
+
+                                                <a href="/news/<%= encodeURIComponent(news.slug) %>"
+                                                    class="latest-title-link">
+
+                                                    <%= news.title %>
+
+                                                </a>
+
+                                            </h3>
+
+
+                                            <!-- News Description -->
+                                            <p>
+                                                <%= news.description %>
+                                            </p>
+
+
+                                            <!-- News Meta -->
+                                            <span class="latest-meta">
+
+                                                <%= news.author %>
+                                                    ·
+
+                                                    <%= news.publishedAt ? new
+                                                        Date(news.publishedAt).toLocaleDateString('en-IN') : '' %>
+
+                                            </span>
+
+
+                                            <!-- Read More Button -->
+                                            <a href="/news/<%= encodeURIComponent(news.slug) %>"
+                                                class="card-link latest-read-more">
+
+                                                Read More
+                                                <i class="fa-solid fa-arrow-right"></i>
+
+                                            </a>
+
+
+                                            <!-- Bookmark Button -->
+                                            <% if (currentUser) { %>
+
+                                                <form action="/bookmarks/<%= news._id %>" method="POST"
+                                                    class="bookmark-form">
+
+                                                    <button type="submit" class="bookmark-btn">
+
+
+                                                        <i class="fa-regular fa-bookmark">
+                                                        </i>
+
+                                                        Save Bookmark
+
+                                                    </button>
+
+                                                </form>
+
+                                                <% } %>
+
+                                        </div>
+
+                                    </article>
+
+                                    <% }) %>
+
+                                        <% } else { %>
+
+                                            <p>No news available yet. Please check back soon.</p>
+
+                                            <% } %>
+                        </div>
+
+                        <!-- Pagination Query -->
+                        <% var paginationQuery="" ; %>
+
+                            <% if (selectedCategory) { %>
+
+                                <% paginationQuery +="category=" + encodeURIComponent(selectedCategory); %>
+
+                                    <% } %>
+
+                                        <% if (searchQuery) { %>
+
+                                            <% if (paginationQuery) { %>
+                                                <% paginationQuery +="&" ; %>
+                                                    <% } %>
+
+                                                        <% paginationQuery +="search=" +
+                                                            encodeURIComponent(searchQuery); %>
+
+                                                            <% } %>
+
+                                                                <% if (paginationQuery) { %>
+                                                                    <% paginationQuery +="&" ; %>
+                                                                        <% } %>
+
+
+                                                                            <!-- Pagination -->
+                                                                            <% if (totalPages> 1) {
+                                                                                %>
+
+                                                                                <div class="pagination">
+
+                                                                                    <% if (currentPage>
+                                                                                        1) { %>
+
+                                                                                        <a href="/?<%= paginationQuery %>page=<%= currentPage - 1 %>#latest"
+                                                                                            class="page-btn">
+
+                                                                                            <i
+                                                                                                class="fa-solid fa-chevron-left"></i>
+                                                                                            Previous
+
+                                                                                        </a>
+
+                                                                                        <% } %>
+
+
+                                                                                            <% for (var i=1; i
+                                                                                                <=totalPages; i++) { %>
+
+                                                                                                <a href="/?<%= paginationQuery %>page=<%= i %>#latest"
+                                                                                                    class="page-btn <%= currentPage === i ? 'active' : '' %>">
+
+                                                                                                    <%= i %>
+
+                                                                                                </a>
+
+                                                                                                <% } %>
+
+
+                                                                                                    <% if (currentPage <
+                                                                                                        totalPages) { %>
+
+                                                                                                        <a href="/?<%= paginationQuery %>page=<%= currentPage + 1 %>#latest"
+                                                                                                            class="page-btn">
+
+                                                                                                            Next
+                                                                                                            <i
+                                                                                                                class="fa-solid fa-chevron-right"></i>
+
+                                                                                                        </a>
+
+                                                                                                        <% } %>
+
+                                                                                </div>
+
+
+                                                                                <p class="pagination-info">
+
+                                                                                    Showing page <%= currentPage %> of
+                                                                                        <%= totalPages %>
+                                                                                            (<%= totalNews %>
+                                                                                                news
+                                                                                                articles)
+
+                                                                                </p>
+
+                                                                                <% } %>
+                    </div>
+
+                </div>
+
+            </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+    <div class="container">
+
+        <div class="footer-main">
+
+            <!-- Brand Section -->
+            <div class="footer-about">
+                <a href="/" class="logo footer-logo">
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-newspaper"></i>
+                    </span>
+                    News<span>Verse</span>
+                </a>
+
+                <p>
+                    Independent thinking. Informed living.
+                    Stay updated with the latest news, trends
+                    and insights from around the world.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="#latest">Latest News</a>
+                <a href="#trending">Trending News</a>
+                <a href="#categories">Categories</a>
+            </div>
+
+            <!-- Categories -->
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <a href="/?category=World">World</a>
+                <a href="/?category=Technology">Technology</a>
+                <a href="/?category=Business">Business</a>
+                <a href="/?category=Sports">Sports</a>
+            </div>
+
+            <!-- Connect -->
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <a href="https://github.com/" target="_blank">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="https://linkedin.com/" target="_blank">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="mailto:contact@newsverse.com">
+                    <i class="fa-solid fa-envelope"></i> Contact Us
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear"></span>
+                NewsVerse. All rights reserved.
+            </p>
+
+            <p>Made with <span>♥</span> for News Readers.</p>
+
+        </div>
+
+    </div>
+</footer>
+
+<script>
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+</script>
+
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="/js/script.js"></script>
+
+
+    <!-- Notifications -->
+    <% if (typeof notification !=="undefined" && notification) { %>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                showNotification(
+                <% - JSON.stringify(notification.type) %>
+<% - JSON.stringify(notification.message) %>
+            );
+            });
+        </script>
+        <% } %>
+</body>
+
+</html>

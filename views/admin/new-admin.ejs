@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Admin | NewsVerse</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<main class="container" style="max-width:600px; padding:45px 0;">
+
+<h1>Create New Admin</h1>
+<p style="margin:10px 0 25px;">
+    Add a new administrator to NewsVerse.
+</p>
+
+<% if (error) { %>
+    <p style="color:#ef4444; margin-bottom:15px;">
+        <%= error %>
+    </p>
+<% } %>
+
+<form action="/admin/admins" method="POST">
+
+    <div style="margin-bottom:20px;">
+        <label for="username">Admin Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            maxlength="30"
+            autocomplete="off"
+            style="width:100%; padding:12px; margin-top:8px;"
+        >
+    </div>
+
+    <div style="margin-bottom:20px;">
+        <label for="password">Admin Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="12"
+            autocomplete="new-password"
+            style="width:100%; padding:12px; margin-top:8px;"
+        >
+        <small>Password must contain at least 12 characters.</small>
+    </div>
+
+    <button type="submit" class="subscribe-btn"
+            style="border:0; cursor:pointer;">
+        Create Admin
+    </button>
+
+    <a href="/admin/dashboard"
+       class="subscribe-btn"
+       style="margin-left:10px;">
+        Back to Dashboard
+    </a>
+
+</form>
+
+
+</main>
+
+<script src="/js/script.js"></script>
+</body>
+</html>
